@@ -15,7 +15,7 @@ build/
 Thumbs.db
 
 .trae/
-HA-Contract
+MC-Contract
 HRPAuth-Wiki
 
 # Maven / Eclipse outputs

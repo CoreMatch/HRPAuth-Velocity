@@ -2,7 +2,7 @@
 
 ## What This Is
 
-This knowledge base is **HRPAuth-Spigot's memo to itself**. It serves
+This knowledge base is **HRPAuth-Velocity's memo to itself**. It serves
 self-hosting and maintenance of this repository: what the plugin actually is
 and which backend endpoints it calls. It is maintained alongside the code and
 is not meant to make external projects accommodate this one.
@@ -12,7 +12,7 @@ is not meant to make external projects accommodate this one.
 This knowledge base **does not define outward behavior**. Where the behavior of
 this plugin touches the Armorial ecosystem's external contracts (notably the
 `/admin/*` endpoints it calls), the authoritative definitions live in
-[Armorial Contract](https://github.com/CoreMatch/HA-Contract) (OpenAPI specs under
+[Armorial Contract](https://github.com/CoreMatch/MC-Contract) (OpenAPI specs under
 `docs/api/openapi/`). If an entry here ever appears to contradict a contract,
 **the contract wins and the entry is stale — fix the entry, never the
 contract**, and surface the conflict to the owner.

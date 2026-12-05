@@ -19,7 +19,7 @@
 
 - [规范 Velocity 仓库](https://github.com/CoreMatch/HRPAuth-Velocity) — 维护中的源码
 - [Armorial Wiki](https://wiki.mcnb.dev/) — 生态文档
-- [Armorial API Contracts](https://github.com/CoreMatch/HA-Contract) — 生态 API 契约
+- [Armorial API Contracts](https://github.com/CoreMatch/MC-Contract) — 生态 API 契约
 
 ## 范围
 

@@ -19,7 +19,7 @@ It supports account claiming and binding, plus transfer of an existing Mojang UU
 
 - [Canonical Velocity repository](https://github.com/CoreMatch/HRPAuth-Velocity) — maintained source
 - [Armorial Wiki](https://wiki.mcnb.dev/) — ecosystem documentation
-- [Armorial API Contracts](https://github.com/CoreMatch/HA-Contract) — ecosystem API contracts
+- [Armorial API Contracts](https://github.com/CoreMatch/MC-Contract) — ecosystem API contracts
 
 ## Scope
 

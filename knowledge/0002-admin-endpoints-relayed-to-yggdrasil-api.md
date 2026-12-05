@@ -7,7 +7,7 @@
 The plugin's `reg` and `forcebind` commands need privileged backend
 operations: claiming a proxy-registered account and force-binding a Mojang
 UUID to another account. These are modeled as `/admin/*` endpoints, specified
-in HA-Contract's Yggdrasil business OpenAPI spec and implemented by the
+in MC-Contract's Yggdrasil business OpenAPI spec and implemented by the
 HRPAuth-Yggdrasil-API microservice. Anyone deploying or debugging the two
 commands needs to know how the calls reach that service.
 
@@ -30,9 +30,9 @@ service-token tier as claim-user.
 
 ## Consequences
 
-- The authoritative request/response shapes live in HA-Contract's Yggdrasil
+- The authoritative request/response shapes live in MC-Contract's Yggdrasil
   business OpenAPI spec (paths `/admin/claim-user` and `/admin/force-bind`);
-  HA-Contract's roadmap item 2.1 lists the backend handlers as implemented.
+  MC-Contract's roadmap item 2.1 lists the backend handlers as implemented.
 - Cost: the calls depend on the core relay rule for `/yggdrasil-api`; a
   relay forwarding failure returns a 502 relay error from the core rather
   than a plugin-side error.
@@ -56,14 +56,14 @@ service-token tier as claim-user.
   (scope check `user.force-bind.as-service`,
   [xref] `/home/lnb/Desktop/HA/hrpauth/HRPAuth-Yggdrasil-API/controllers/admin_controller.go::ForceBind`).
 - Core relay prefix handling: HRPAuth
-  [xref] `/home/lnb/Desktop/HA/hrpauth/HRPAuth/controllers/relay_controller.go::RelayMiddleware`
+  [xref] `/home/lnb/Desktop/HA/hrpauth/Armorial-Core/controllers/relay_controller.go::RelayMiddleware`
   (prefix match, strip, forward).
-- Contract defines the endpoints: HA-Contract
-  [xref] `/home/lnb/Desktop/HA/HA-Contract/docs/api/openapi/hrpauth-yggdrasil-business.yaml:L376-L376 ~ admin/claim-user:`
+- Contract defines the endpoints: MC-Contract
+  [xref] `/home/lnb/Desktop/HA/MC-Contract/docs/api/openapi/hrpauth-yggdrasil-business.yaml:L376-L376 ~ admin/claim-user:`
   (`/admin/claim-user`) and
-  [xref] `/home/lnb/Desktop/HA/HA-Contract/docs/api/openapi/hrpauth-yggdrasil-business.yaml:L422-L422 ~ admin/force-bind:`
+  [xref] `/home/lnb/Desktop/HA/MC-Contract/docs/api/openapi/hrpauth-yggdrasil-business.yaml:L422-L422 ~ admin/force-bind:`
   (`/admin/force-bind`).
-- Roadmap lists the backend handlers as implemented: HA-Contract
-  [xref] `/home/lnb/Desktop/HA/HA-Contract/agents.md:L60-L60 ~ | 2.1 | `POST /admin/force-bind`: transfer `moja` (roadmap item 2.1).
+- Roadmap lists the backend handlers as implemented: MC-Contract
+  [xref] `/home/lnb/Desktop/HA/MC-Contract/agents.md:L60-L60 ~ | 2.1 | `POST /admin/force-bind`: transfer `moja` (roadmap item 2.1).
 - Not verified: the field-by-field request/response schemas in the OpenAPI
   spec were not exhaustively compared to the plugin's JSON bodies.
