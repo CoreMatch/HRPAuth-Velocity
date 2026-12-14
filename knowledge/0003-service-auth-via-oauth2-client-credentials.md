@@ -28,7 +28,7 @@ grant**, using HRPAuth's built-in super client:
 ## Consequences
 
 - The token request sends **no scope parameter**, so the core applies its
-  default scope handling for the super client.
+  default scope handling. The current core resolver returns the scopes configured for the client when the request omits scope.
 - Cost: the plugin depends on the super client secret being correctly
   configured; token acquisition failure blocks `reg`/`forcebind`.
 
@@ -40,17 +40,14 @@ grant**, using HRPAuth's built-in super client:
 - Super client linkage: plugin config credentials
   `src/main/java/com/hrp/auth/proxy/config/Config.java:L172-L173 fp=72f442da ~ sb.append("# oauth2.super_client_id -> client-id` (comment
   pointing to core `oauth2.super_client_id/secret`); core super client
-  HRPAuth `/home/lnb/Desktop/HA/hrpauth/Armorial-Core/services/oauth2_service.go::upsertBuiltInSuperClient`;
-  core grant handling HRPAuth
-  `/home/lnb/Desktop/HA/hrpauth/Armorial-Core/controllers/oauth2_controller.go::Token` →
-  `/home/lnb/Desktop/HA/hrpauth/Armorial-Core/services/oauth2_service.go::IssueClientCredentialsToken`;
-  auth level for service tokens HRPAuth
-  `/home/lnb/Desktop/HA/hrpauth/Armorial-Core/controllers/auth_level.go::resolveAuthLevel`.
+  uses `upsertBuiltInSuperClient` in the [Armorial Core OAuth2 service](https://github.com/CoreMatch/Armorial-Core/blob/main/services/oauth2_service.go).
+  The [token controller](https://github.com/CoreMatch/Armorial-Core/blob/main/controllers/oauth2_controller.go)
+  calls `ExchangeClientCredentials`. The [auth level resolver](https://github.com/CoreMatch/Armorial-Core/blob/main/controllers/auth_level.go)
+  evaluates the resulting service token.
 - No `/services/*` calls from the plugin: grep `URI.create` yields exactly
   `src/main/java/com/hrp/auth/proxy/OAuthClient.java:L46-L46 fp=565dfd28 ~ .uri(URI.create(hrpAuth.getUrl() + "/oauth/token`,
   `src/main/java/com/hrp/auth/proxy/RegisterCommand.java:L75-L75 fp=498932a4 ~ .uri(URI.create(config.getHrpAuth().getUrl() + "`,
   `src/main/java/com/hrp/auth/proxy/ForceBindCommand.java:L73-L73 fp=b4828da6 ~ .uri(URI.create(config.getHrpAuth().getUrl() + "`.
-- Not verified: the core's exact behavior for an empty scope in
-  `IssueClientCredentialsToken`
-  (`/home/lnb/Desktop/HA/hrpauth/Armorial-Core/services/oauth2_service.go::IssueClientCredentialsToken`
-  onward not fully traced).
+- Empty scope in the current core: `issueClientCredentialsToken` calls `resolveRequestedScopes`.
+  The [resolver](https://github.com/CoreMatch/Armorial-Core/blob/main/services/oauth2_service.go)
+  returns the client's configured scopes when the requested scope is blank.
